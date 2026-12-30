@@ -4,7 +4,7 @@
   "private": true,
   "description": "Aplicación educativa del clima con Open-Meteo, HTML, CSS y JavaScript.",
   "scripts": {
-    "start": "node server.cjs",
+    "start": "node servidor-local.cjs",
     "test": "node --test tests/weather.test.cjs"
   },
   "engines": { "node": ">=20" }

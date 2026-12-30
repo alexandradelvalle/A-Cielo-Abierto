@@ -39,7 +39,7 @@ Ejemplo de una consulta real durante la verificación del rediseño del 15 de di
 | `vendor/sweetalert2/` | Biblioteca de alertas 11.26.28, CSS y licencia MIT |
 | `assets/illustrations/nubecita.png` | Personaje aprobado con fondo transparente |
 | `tests/weather.test.cjs` | Pruebas automáticas de datos y del caché sin Internet |
-| `server.cjs` | Servidor opcional, limitado a tu equipo |
+| `servidor-local.cjs` | Servidor opcional, limitado a tu equipo |
 
 El paisaje está dibujado en SVG dentro del HTML para animar por separado cielo, nubes, lluvia, nieve, árbol y flores. El personaje usa un PNG transparente generado a partir del boceto aprobado y guardado en el proyecto; respira suavemente con los pies apoyados. El fondo se funde con el papel mediante formas y degradados, sin un marco rectangular. La paleta usa crema, salvia, azul cielo, amarillo mantequilla y coral. Mali aporta el trazo manuscrito y Nunito Sans facilita la lectura.
 
