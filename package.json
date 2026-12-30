@@ -1,0 +1,11 @@
+{
+  "name": "a-cielo-abierto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicación educativa del clima con Open-Meteo, HTML, CSS y JavaScript.",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test tests/weather.test.cjs"
+  },
+  "engines": { "node": ">=20" }
+}

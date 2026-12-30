@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tu ciudad, su cielo y una frase de Nubecita. Una mirada amable al clima, con un paisaje que cambia contigo.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://geocoding-api.open-meteo.com https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <title>A Cielo Abierto · Clima con Nubecita</title>
+  <link rel="icon" href="assets/icons/favicon.svg?v=nubecita-10" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/sweetalert2/sweetalert2.min.css">
+  <link rel="stylesheet" href="css/styles.css?v=textos-buscador-1">
+  <script defer src="vendor/sweetalert2/sweetalert2.min.js"></script>
+  <script defer src="js/weather.js?v=cache-1"></script>
+  <script defer src="js/autocomplete.js?v=cache-1"></script>
+  <script defer src="js/script.js?v=ciudades-1"></script>
+</head>
+<body data-weather="welcome" data-period="day" data-feel="mild" data-heat="normal" data-windy="false">
+
+  <!-- Nubes independientes: mantienen su silueta completa en cualquier pantalla. -->
+  <div class="page-atmosphere" aria-hidden="true">
+    <svg class="ambient-cloud ambient-cloud-left" viewBox="-20 0 300 160" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-clouds"><path class="cloud-outline" d="M53 126C22 127 19 87 46 80 36 48 75 29 98 51 108 14 159 16 170 52 199 34 233 63 220 90 251 108 229 139 203 130 177 141 149 132 124 136 99 130 75 140 53 126Z"/><path class="cloud-highlight" d="M52 97q-10-7-3-16m64-29q8-19 27-11"/></g></svg>
+    <svg class="ambient-cloud ambient-cloud-right" viewBox="-20 0 300 160" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-clouds"><path class="cloud-outline" d="M52 130C20 135 12 91 43 81 32 53 65 29 90 49 102 20 145 23 155 54 187 35 222 55 216 85 247 91 248 127 218 133 192 141 169 132 146 137 114 131 83 140 52 130Z"/><path class="cloud-highlight" d="M48 103q-11-10-2-18m59-30q9-15 24-12"/></g></svg>
+    <svg class="ambient-wind ambient-wind-left" viewBox="0 0 200 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-breeze"><path class="wind-curl" d="M24 58h103c31 0 30-35 8-35-18 0-21 24-3 24M42 78h58c25 0 26 26 7 26-14 0-17-18-4-18"/><path class="wind-leaf" d="M50 34q-21-2-19-19 20-1 19 19Zm99 48q8-17 25-10-1 18-25 10Z"/><path class="leaf-vein" d="m35 19 15 15m103 46 15-5"/></g></svg>
+    <svg class="ambient-wind ambient-wind-right" viewBox="0 0 200 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-breeze"><path class="wind-curl" d="M24 58h103c31 0 30-35 8-35-18 0-21 24-3 24M42 78h58c25 0 26 26 7 26-14 0-17-18-4-18"/><path class="wind-leaf" d="M50 34q-21-2-19-19 20-1 19 19Zm99 48q8-17 25-10-1 18-25 10Z"/><path class="leaf-vein" d="m35 19 15 15m103 46 15-5"/></g></svg>
+    <svg class="ambient-shower ambient-shower-left" viewBox="0 0 190 270" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><path id="ambient-rain-mark" d="M2-7-6 13"/></defs><g class="ambient-rain"><g class="rain-stream rain-stream-a"><use href="#ambient-rain-mark" x="45" y="40"/><use href="#ambient-rain-mark" x="126" y="120"/><use href="#ambient-rain-mark" x="67" y="198"/></g><g class="rain-stream rain-stream-b"><use href="#ambient-rain-mark" x="100" y="65"/><use href="#ambient-rain-mark" x="36" y="145"/><use href="#ambient-rain-mark" x="139" y="218"/></g><g class="rain-stream rain-stream-c"><use href="#ambient-rain-mark" x="147" y="28"/><use href="#ambient-rain-mark" x="83" y="146"/></g></g></svg>
+    <svg class="ambient-shower ambient-shower-right" viewBox="0 0 190 270" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-rain"><g class="rain-stream rain-stream-a"><use href="#ambient-rain-mark" x="45" y="40"/><use href="#ambient-rain-mark" x="126" y="120"/><use href="#ambient-rain-mark" x="67" y="198"/></g><g class="rain-stream rain-stream-b"><use href="#ambient-rain-mark" x="100" y="65"/><use href="#ambient-rain-mark" x="36" y="145"/><use href="#ambient-rain-mark" x="139" y="218"/></g><g class="rain-stream rain-stream-c"><use href="#ambient-rain-mark" x="147" y="28"/><use href="#ambient-rain-mark" x="83" y="146"/></g></g></svg>
+    <svg class="ambient-cue ambient-cue-left" viewBox="0 0 120 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-sun-specks"><path d="M38 28v12m-6-6h12m32 26v16m-8-8h16"/><circle cx="56" cy="88" r="2"/></g><g class="ambient-heat"><path d="M35 87q-13-17 0-33t0-27m24 60q-13-17 0-33t0-27m24 60q-13-17 0-33t0-27"/></g><defs><radialGradient id="ambient-fog-soft"><stop stop-color="#c6d8dd" stop-opacity=".85"/><stop offset=".5" stop-color="#c6d8dd" stop-opacity=".4"/><stop offset="1" stop-color="#c6d8dd" stop-opacity="0"/></radialGradient></defs><g class="ambient-thunder"><path d="m66 22-27 38h24L53 96l31-47H62Z"/></g></svg>
+    <svg class="ambient-cue ambient-cue-right" viewBox="0 0 120 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-sun-specks"><path d="M38 28v12m-6-6h12m32 26v16m-8-8h16"/><circle cx="56" cy="88" r="2"/></g><g class="ambient-heat"><path d="M35 87q-13-17 0-33t0-27m24 60q-13-17 0-33t0-27m24 60q-13-17 0-33t0-27"/></g><g class="ambient-thunder"><path d="m66 22-27 38h24L53 96l31-47H62Z"/></g></svg>
+    <svg class="ambient-ground ambient-ground-left" viewBox="0 0 120 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-garden"><path d="M46 105V65m0 25q-22-1-22-19 22 0 22 19m0-10q20-3 21-19-20 1-21 19m33 25-2-13m12 13 4-17"/><path class="ambient-petal" d="M46 65c-9 4-16-5-9-11-5-10 6-17 12-9 10-5 17 7 8 12 4 8-6 14-11 8Z"/><circle class="ambient-flower-center" cx="48" cy="55" r="3"/></g><g class="ambient-ripples"><path class="puddle-surface" d="M25 102c4-4 16-3 22-5 11-4 19 1 28 0 16-1 26 4 19 9-6 6-24 4-33 6-16 2-40-2-36-10Z"/><path class="puddle-shine" d="M34 102q9-3 18-1"/><ellipse class="puddle-ring puddle-ring-a" cx="45" cy="104" rx="8" ry="2.2"/><ellipse class="puddle-ring puddle-ring-b" cx="76" cy="104" rx="6" ry="1.8"/></g><g class="ambient-snowdrift"><path d="M17 104q5-20 24-10 9-25 31-7 19-8 30 17Z"/><path d="M37 40v14m-7-7h14m-12-5 10 10m0-10-10 10m44 7v12m-6-6h12"/></g><g class="ambient-fireflies"><g class="firefly-position" transform="translate(36 45) rotate(-12)"><g class="firefly"><ellipse class="firefly-halo" cy="9" rx="15" ry="12"/><g class="firefly-wings"><path d="M-2 2C-17-12-24 8-4 10Z"/><path d="M2 2C17-12 24 8 4 10Z"/></g><ellipse class="firefly-body" cy="3" rx="4" ry="9"/><ellipse class="firefly-light" cy="9" rx="4.3" ry="5"/><path class="firefly-antennae" d="m-2-7-3-5m7 5 3-5"/><circle class="firefly-head" cy="-5" r="4"/><circle class="firefly-eye" cx="-1.4" cy="-5.6" r=".7"/><circle class="firefly-eye" cx="1.4" cy="-5.6" r=".7"/></g></g><g class="firefly-position" transform="translate(82 81) rotate(14)"><g class="firefly"><ellipse class="firefly-halo" cy="9" rx="15" ry="12"/><g class="firefly-wings"><path d="M-2 2C-17-12-24 8-4 10Z"/><path d="M2 2C17-12 24 8 4 10Z"/></g><ellipse class="firefly-body" cy="3" rx="4" ry="9"/><ellipse class="firefly-light" cy="9" rx="4.3" ry="5"/><path class="firefly-antennae" d="m-2-7-3-5m7 5 3-5"/><circle class="firefly-head" cy="-5" r="4"/><circle class="firefly-eye" cx="-1.4" cy="-5.6" r=".7"/><circle class="firefly-eye" cx="1.4" cy="-5.6" r=".7"/></g></g></g></svg>
+    <svg class="ambient-ground ambient-ground-right" viewBox="0 0 120 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-garden"><path d="M46 105V65m0 25q-22-1-22-19 22 0 22 19m0-10q20-3 21-19-20 1-21 19m33 25-2-13m12 13 4-17"/><path class="ambient-petal" d="M46 65c-9 4-16-5-9-11-5-10 6-17 12-9 10-5 17 7 8 12 4 8-6 14-11 8Z"/><circle class="ambient-flower-center" cx="48" cy="55" r="3"/></g><g class="ambient-ripples"><path class="puddle-surface" d="M25 102c4-4 16-3 22-5 11-4 19 1 28 0 16-1 26 4 19 9-6 6-24 4-33 6-16 2-40-2-36-10Z"/><path class="puddle-shine" d="M34 102q9-3 18-1"/><ellipse class="puddle-ring puddle-ring-a" cx="45" cy="104" rx="8" ry="2.2"/><ellipse class="puddle-ring puddle-ring-b" cx="76" cy="104" rx="6" ry="1.8"/></g><g class="ambient-snowdrift"><path d="M17 104q5-20 24-10 9-25 31-7 19-8 30 17Z"/><path d="M37 40v14m-7-7h14m-12-5 10 10m0-10-10 10m44 7v12m-6-6h12"/></g><g class="ambient-fireflies"><g class="firefly-position" transform="translate(36 45) rotate(-12)"><g class="firefly"><ellipse class="firefly-halo" cy="9" rx="15" ry="12"/><g class="firefly-wings"><path d="M-2 2C-17-12-24 8-4 10Z"/><path d="M2 2C17-12 24 8 4 10Z"/></g><ellipse class="firefly-body" cy="3" rx="4" ry="9"/><ellipse class="firefly-light" cy="9" rx="4.3" ry="5"/><path class="firefly-antennae" d="m-2-7-3-5m7 5 3-5"/><circle class="firefly-head" cy="-5" r="4"/><circle class="firefly-eye" cx="-1.4" cy="-5.6" r=".7"/><circle class="firefly-eye" cx="1.4" cy="-5.6" r=".7"/></g></g><g class="firefly-position" transform="translate(82 81) rotate(14)"><g class="firefly"><ellipse class="firefly-halo" cy="9" rx="15" ry="12"/><g class="firefly-wings"><path d="M-2 2C-17-12-24 8-4 10Z"/><path d="M2 2C17-12 24 8 4 10Z"/></g><ellipse class="firefly-body" cy="3" rx="4" ry="9"/><ellipse class="firefly-light" cy="9" rx="4.3" ry="5"/><path class="firefly-antennae" d="m-2-7-3-5m7 5 3-5"/><circle class="firefly-head" cy="-5" r="4"/><circle class="firefly-eye" cx="-1.4" cy="-5.6" r=".7"/><circle class="firefly-eye" cx="1.4" cy="-5.6" r=".7"/></g></g></g></svg>
+    <svg class="ambient-haze ambient-haze-left" viewBox="0 0 200 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-mist"><ellipse cx="98" cy="52" rx="94" ry="30" fill="url(#ambient-fog-soft)"/><ellipse cx="112" cy="79" rx="82" ry="19" fill="url(#ambient-fog-soft)"/></g></svg>
+    <svg class="ambient-haze ambient-haze-right" viewBox="0 0 200 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="ambient-mist"><ellipse cx="98" cy="52" rx="94" ry="30" fill="url(#ambient-fog-soft)"/><ellipse cx="112" cy="79" rx="82" ry="19" fill="url(#ambient-fog-soft)"/></g></svg>
+    <svg class="ambient-weather" viewBox="0 0 1600 900" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <g class="ambient-snow" fill="var(--sage)"><circle cx="70" cy="380" r="4"/><circle cx="142" cy="480" r="5"/><circle cx="92" cy="604" r="3"/><circle cx="1505" cy="324" r="4"/><circle cx="1455" cy="540" r="5"/><circle cx="1540" cy="655" r="3"/></g>
+    <g class="ambient-stars" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round"><path d="M95 317v16m-8-8h16m1370 106v16m-8-8h16M1453 233v12m-6-6h12"/></g>
+    <path class="ambient-hills" d="M0 832q164-99 358-12t412 18q231-108 447-12t383-16v90H0Z" fill="var(--hill)"/>
+    </svg>
+  </div>
+  <a class="skip-link" href="#city">Saltar al buscador</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="A Cielo Abierto, inicio"><img src="assets/icons/favicon.svg?v=nubecita-10" width="44" height="44" alt=""><span>A Cielo Abierto<span class="brand-dot">.</span></span></a>
+    <nav class="header-actions" aria-label="Controles de la experiencia"><button class="text-button about-button" id="about" type="button"><span class="symbol" aria-hidden="true">cloud</span> Conoce a Nubecita</button><button class="motion-button" id="motion" type="button" aria-pressed="false" aria-label="Pausar animaciones"><span id="motion-icon" class="symbol" aria-hidden="true">pause</span><span class="motion-text"><span id="motion-label">Pausar</span></span></button></nav>
+  </header>
+  <main id="main">
+    <!-- El buscador es compacto y sigue a mano cuando se desplaza la página. -->
+    <section class="search-area" aria-label="Buscar el clima de una ciudad">
+      <form id="search-form" novalidate>
+        <label for="city">¿Qué ciudad miramos hoy?</label>
+        <div class="search-entry">
+          <div class="search-row">
+            <span class="symbol search-icon" aria-hidden="true">location_on</span>
+            <input id="city" name="city" type="text" maxlength="100" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Por ejemplo, Barranquilla" aria-describedby="search-help" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-suggestions" required>
+            <button id="clear-search" class="clear-button" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda" disabled><span class="symbol" aria-hidden="true">close</span></button>
+            <button id="search-button" type="submit"><span id="search-label">Ver cielo</span><span class="symbol" aria-hidden="true">arrow_forward</span></button>
+          </div>
+          <div id="suggestions-panel" class="suggestions-panel" hidden>
+            <p id="suggestions-correction" hidden>¿Buscabas alguno de estos lugares?</p>
+            <ul id="city-suggestions" role="listbox" aria-label="Ciudades sugeridas"></ul>
+            <div class="suggestions-footer" aria-hidden="true">
+              <span id="suggestions-count"></span>
+              <span class="suggestions-keys"><kbd>↑</kbd> <kbd>↓</kbd> Recorrer <kbd>Enter</kbd> Elegir</span>
+              <span class="suggestions-scroll" id="suggestions-scroll" hidden>Desliza para ver más <span class="symbol">expand_more</span></span>
+            </div>
+          </div>
+        </div>
+        <p id="suggestions-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="search-meta"><p id="search-help">Para precisar: ciudad, país. Por ejemplo, Barranquilla, Colombia.</p><p id="suggestions-message" hidden></p><button type="button" id="other-places" class="text-button" aria-expanded="false" aria-controls="choices" hidden>Ver otras coincidencias</button></div>
+      </form>
+      <section id="choices" class="choices" aria-labelledby="choices-title" hidden><label id="choices-title" for="city-options">¿Buscabas otro lugar?</label><div class="city-picker"><span class="symbol" aria-hidden="true">share_location</span><select id="city-options" aria-describedby="choice-help"></select></div><p id="choice-help">Estamos mostrando la primera coincidencia.</p></section>
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p><p id="fallback-alert" class="fallback-alert" role="alert" hidden></p><noscript><p class="fallback-alert">Activa JavaScript en tu navegador para consultar el clima.</p></noscript>
+    </section>
+    <div class="hero">
+      <section class="weather-copy" aria-label="El clima de tu ciudad">
+        <div id="welcome"><h1><span class="welcome-line">Cada día,</span><span class="welcome-line">un cielo <em>para ti.</em></span></h1><p class="intro">Un paseo, un paraguas o una bufanda.<br> Descubre qué te tiene preparado el día.</p><p class="welcome-note"><span class="symbol" aria-hidden="true">north</span> Empieza con tu ciudad. Nubecita te acompaña.</p></div>
+        <section id="result" aria-labelledby="place-name" hidden><p class="eyebrow"><span class="symbol" aria-hidden="true">location_on</span> Tu pedacito de cielo</p><h1 id="place-name" class="place-name"></h1><p id="place-region" class="place-region"></p><p class="temperature"><span id="temperature"></span><span class="unit">°C</span></p><p class="description"><span id="condition-icon" class="symbol" aria-hidden="true">wb_sunny</span><span id="description"></span></p><dl class="weather-details"><div><dt><span class="symbol" aria-hidden="true">thermometer</span> Sensación</dt><dd id="feels-like"></dd></div><div><dt><span class="symbol" aria-hidden="true">water_drop</span> Humedad</dt><dd id="humidity"></dd></div><div><dt><span class="symbol" aria-hidden="true">air</span> Viento</dt><dd id="wind"></dd></div></dl><p id="updated" class="updated"></p></section>
+      </section>
+      <figure class="landscape" aria-labelledby="scene-caption">
+        <div class="scene-stage"><svg class="scene" preserveAspectRatio="xMinYMid meet" viewBox="0 0 860 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="sky-wash"><stop class="sky-color" stop-opacity=".85"/><stop offset="1" class="sky-edge" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sky-haze-gradient"><stop class="haze-color" stop-opacity=".95"/><stop offset=".5" class="haze-color" stop-opacity=".55"/><stop offset="1" class="haze-color" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fog-mass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5f9fc" stop-opacity=".98"/><stop offset=".6" stop-color="#f0f6fa" stop-opacity=".94"/><stop offset="1" stop-color="#e4eef5" stop-opacity=".08"/></linearGradient><filter id="fog-blur" filterUnits="userSpaceOnUse" x="-40" y="180" width="940" height="450" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.8"/></filter>
+    <linearGradient id="ground-wash" x1="410" y1="385" x2="410" y2="604" gradientUnits="userSpaceOnUse"><stop class="grass-color"/><stop offset=".74" class="grass-color" stop-opacity=".8"/><stop offset="1" class="grass-color" stop-opacity="0"/></linearGradient>
+    <linearGradient id="path-wash" x1="456" y1="484" x2="480" y2="610" gradientUnits="userSpaceOnUse"><stop stop-color="#efdcaf"/><stop offset="1" stop-color="#efdcaf" stop-opacity="0"/></linearGradient>
+    <g id="floret"><path d="M0 4v27m0-11 9-4" stroke="#7b9d62" stroke-width="2.7" stroke-linecap="round"/><path d="M0 6c-12 6-18-7-9-12-5-12 9-17 14-7 13-4 17 11 6 15 5 10-7 16-11 4Z" fill="currentColor" stroke="#d18e83" stroke-width="2.7"/><circle cy="-1" r="4" fill="#f8d675"/></g>
+    <g id="tulip" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0v35m0-9q-17-2-17-15 16 0 17 15m0 4q15-2 15-14-13 0-15 14" fill="#8bc85c" stroke="#67964f" stroke-width="2.8"/><path d="M-14-18q2-7 8 0l6-8 6 8q8-7 10 1 5 23-15 23-19-1-15-24Z" fill="currentColor" stroke="#d18382" stroke-width="3"/></g>
+  </defs>
+  <!-- El cielo y el suelo se disuelven en el fondo de la página: no hay marco. -->
+  <ellipse class="sky-wash" cx="459" cy="262" rx="389" ry="253" fill="url(#sky-wash)"/>
+  <g class="sky-haze" fill="url(#sky-haze-gradient)"><ellipse cx="412" cy="166" rx="340" ry="71"/><ellipse cx="499" cy="246" rx="288" ry="39"/></g>
+  <g class="stars" stroke="#e8dba1" stroke-width="2.5" stroke-linecap="round"><path d="M262 91v12m-6-6h12m379 102v12m-6-6h12M500 55v12m-6-6h12M178 203v12m-6-6h12"/><circle cx="395" cy="129" r="1.5"/><circle cx="698" cy="135" r="1.5"/></g>
+  <g class="sun" stroke="#e9bd4e" stroke-width="4" stroke-linecap="round"><g class="sun-rays"><path d="M650 48v-13m0 126v-13m-50-50h-13m126 0h-13m-86-36-9-9m90 90-9-9m0-72 9-9m-90 90 9-9"/></g><circle cx="650" cy="98" r="37" fill="#f8d568" stroke="none"/><circle cx="650" cy="98" r="27" fill="#ffdf7e" stroke="none"/></g>
+  <g class="moon"><path d="M676 51c-44-16-77 41-40 70 25 20 58 6 63-18-35 5-49-26-23-52Z" fill="#f1dd9d"/><path d="m650 85 1 3m14-8 1 3" stroke="#6c6b72" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="cloud cloud-back"><path d="M157 140c-28 0-32-34-8-45 0-29 40-41 56-17 20-12 43 1 42 21 31-2 38 39 9 41Z" fill="#d3e3e4"/><path d="M168 138c-19-4-20-24-7-33" stroke="#e3ece8" stroke-width="3" stroke-linecap="round"/></g>
+  <g class="cloud cloud-middle"><path d="M393 89c-24 0-28-29-8-38 0-25 34-35 48-15 17-11 38 1 36 18 27-2 33 34 8 35Z" fill="#cedfe4"/></g>
+  <g class="cloud cloud-front"><path d="M557 173c-28 0-33-36-9-46-1-30 41-42 57-17 21-13 46 2 44 23 32-3 38 40 9 40Z" fill="#d5e4e9"/></g>
+  <g class="storm-cloud"><path d="M511 131c-33 0-39-40-11-53-1-36 48-50 68-21 25-16 54 2 52 27 39-3 46 47 11 47Z" fill="#9faebc"/><path d="m572 137-12 24h17l-14 25" stroke="#e6c968" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="bird" stroke="#91a7a0" stroke-width="2.4" stroke-linecap="round"><path d="M330 189q9-8 18 0 9-8 18 0m177-20q7-6 14 0 7-6 14 0"/></g>
+  <!-- Árbol, colinas y sendero comparten el lenguaje suave del boceto aprobado. -->
+  <path class="far-hill" d="M76 437c77-49 116-23 170-15 65 10 99-47 167-40 71 8 100 50 178 27 59-17 120-7 175 36-218 35-445 49-690-8Z" fill="#b7d4a0"/>
+  <g class="fog fog-back"><path d="M44 443c-29-13-4-41 34-38-9-26 26-40 48-22 17-29 54-24 66 2 26-19 59-7 60 12 35-21 74-6 76 14 24-21 58-19 75 0 28-29 64-19 71 3 31-25 65-15 72 5 30-25 65-17 74 3 27-21 61-10 66 9 35-19 78-6 96 18l10 35c-242 16-509 7-748-2Z"/><path d="M90 406c40-27 95-31 140-12 35-30 80-22 101-1 44-24 90-11 109 10 40-21 91-13 119 12l-3 24H85Z" opacity=".5"/></g>
+  <path class="meadow" d="M29 463c86-45 165-30 260-22 100 8 147-8 247-8 91 1 188-14 260 39 38 56-40 111-158 126-154 19-369 12-499-14C50 566-4 515 29 463Z" fill="url(#ground-wash)"/>
+  <path d="M422 481c-13 28-49 44-82 68-33 25-43 42-43 67h336c-5-27-54-57-96-75-38-16-46-38-50-60Z" fill="url(#path-wash)"/>
+  <path class="snow-ground" d="M71 457c83-30 141-8 214-7 110 2 180-9 275-7 66 1 126-8 177 13 32 15 18 38-16 39-26 1-41-8-66-5-89 13-136-4-218 2-104 8-175-6-259 3-56 6-129-14-107-38Z" fill="#edf3e9"/>
+  <g class="tree"><path d="M174 432v-88m0 37-25-23m25 41 25-20" stroke="#ae956e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 346c-21-11-22-39-6-50-4-25 22-42 42-29 16-22 50-11 50 13 26 2 40 30 24 50 9 23-13 43-35 36-19 21-44 15-49-1-13 4-25-3-26-19Z" fill="#b9d57d" stroke="#87a560" stroke-width="3.5" stroke-linejoin="round"/><path d="M142 293q-10 2-12 12m52-27q10 0 15 10" stroke="#d5e9a2" stroke-width="5" stroke-linecap="round"/><path class="tree-snow" d="M124 297c11-25 26-19 39-22 19-19 42-4 47 7 25 4 27 20 22 29-22-4-25-14-39-10-22 9-43-3-69-4Z" fill="#eef4e9"/></g>
+  <g class="bush"><path d="M627 441c-26-13-16-39 7-38 0-26 34-39 49-17 25-18 49 3 42 25 24 8 24 28 3 34Z" fill="#abc98c"/><path d="M642 425q28 8 58 0" stroke="#89ad77" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="flowers"><use href="#floret" transform="translate(260 473) scale(.9)" color="#f69db5"/><use href="#floret" transform="translate(661 497) scale(.8)" color="#ffc078"/><use href="#floret" transform="translate(126 499) scale(.62)" color="#ffa5a1"/><use href="#tulip" transform="translate(197 473) scale(.85)" color="#ffb7ca"/><use href="#tulip" transform="translate(704 478) scale(.7)" color="#ffc078"/></g>
+  <g class="grass-tufts" stroke="#90b176" stroke-width="3" stroke-linecap="round"><path d="m88 473-3-7m9 7 2-10m184 62-3-8m10 9 3-10m324 23-3-8m11 8 3-12m-11-13v-5M723 477l-3-7m10 7 2-10m-519 87-3-8m10 8 2-11"/></g>
+  <g class="snowflakes" stroke="#fbfdfb" stroke-width="2.5" stroke-linecap="round"><path d="M228 233v14m-7-7h14m-12-5 10 10m0-10-10 10M594 293v14m-7-7h14m-12-5 10 10m0-10-10 10"/></g>
+
+  <g class="garden-details" stroke="#476744" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 451q90-26 171-7" fill="none"/>
+    <g class="garden-leaf"><path d="M60 538q-38-1-39-39 36 1 39 39m0 0q-7-48 23-58 17 35-23 58m0 0 1 19" fill="#85c760"/><path d="m37 518 23 20 10-35" fill="none" stroke-width="2.5"/></g>
+    <g class="garden-leaf"><path d="M731 535q-28-6-22-34 29 8 22 34m0 0q10-39 39-28-4 31-39 28m0 0-3 17" fill="#9bd86a"/><path d="m719 518 12 17 23-16" fill="none" stroke-width="2.5"/></g>
+  </g>
+  <g class="rain-puddle" fill="#8ecbdf" stroke="#4e7c90" stroke-width="2.5"><ellipse cx="222" cy="533" rx="45" ry="9"/><path d="M197 531q24 7 48 0" fill="none" stroke="#d5f0f8"/></g>
+  <g class="butterfly" stroke="#634c4b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M287 344c-35-27-42 21 0 14-32 25 10 35 5 0 33 23 37-17 0-14 14-35-30-29-5 0Z" fill="#ffc57c"/><path d="m289 343 1 17m-1-17-4-6m4 6 4-6"/></g>
+  <ellipse class="character-shadow" cx="454" cy="516" rx="73" ry="7" fill="#99b96d" opacity=".36"/>
+  <!-- El PNG transparente mantiene la identidad del personaje aprobado. -->
+  <g class="nubecita"><g class="character-art" transform="translate(454 516) scale(1.26) translate(-454 -516)"><g class="character-body" transform="translate(0 12)">
+    <image href="assets/illustrations/nubecita.png" x="330" y="256" width="240" height="262"/>
+    <g class="breath-anchor" transform="translate(480 352) scale(.7)"><g class="breath" stroke="#b0bdc4" stroke-width="2.3"><path d="M8 9c-12 4-15-9-8-14-6-13 13-21 18-7 13-1 17 13 7 19-1 7-12 8-17 2Z" fill="#f2f5ed"/></g></g>
+    <g class="scarf" stroke="#393b36" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <g class="scarf-tail">
+        <path d="M479 400q8-4 16-2c-2 13-7 26-15 36l-15-8c5-8 10-17 14-26Z" fill="#659096"/>
+        <path class="scarf-tail-fabric" d="M480 399q9-4 20-2c-2 18 1 37 5 54-7 5-17 7-26 6-4-18-2-40 1-58Z" fill="#88b9bb"/>
+        <path d="m481 456 1 6m7-6 1 6m7-8 2 6" fill="none" stroke-width="2.5"/>
+      </g>
+      <path class="scarf-collar" d="M396 378c13 8 33 14 54 14 23 0 43-6 59-15 6 1 7 9 3 15-9 16-37 22-59 22-26 0-45-6-57-16-6-5-7-15 0-20Z" fill="#88b9bb"/>
+      <path d="M491 396q9-3 15-8" fill="none" stroke="#5e898b" stroke-width="2.5"/>
+    </g>
+    <g class="sunglasses" stroke="#332b24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M422 329q15-3 31-1l-2 16q-15 9-27-1Zm46-2q16-3 31-1l-2 16q-15 9-27-1Z" fill="#514b46"/><path d="M453 332q7-8 15-2m-46 1-10-3m87 0 10-3"/><path d="m428 333 5 5m42-7 5 5" stroke="#f9f6ec" stroke-width="2"/></g>
+    <g class="umbrella" stroke="#393b36" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="umbrella-shaft" d="m546 271-25 148q-2 12-12 7"/><path class="umbrella-connector" d="M549 250 546 271"/><g class="umbrella-canopy" transform="translate(549 250) rotate(3) scale(1.6) translate(-485 -282)"><path vector-effect="non-scaling-stroke" d="m486 201 1-10m-108 87q23-79 109-77 77 5 99 85c-18-13-35-14-51-1-17-16-35-16-51-3-15-17-33-16-49-4-18-14-37-13-57 0Z" fill="#f5cd61"/><path vector-effect="non-scaling-stroke" d="M488 202q-43 22-52 76m52-76q40 21 48 83m-48-83-3 80" stroke="#c5a34e" stroke-width="2.5"/></g><path d="M512 413q9-8 16 0c6 9-4 18-12 12-4-3-6-7-4-12Z" fill="#fffdfa"/></g>
+    <g class="water-bottle" stroke="#3a4a46" stroke-width="2.6" stroke-linejoin="round"><path d="M537 456h15v7l5 7v31q-12 5-25 0v-31l5-7Z" fill="#d7ebec"/><path d="M534 484q11-5 21 0v15h-21Z" fill="#a4d2df"/><path d="M536 455h17v8h-17Z" fill="#7fa9ab"/></g>
+  </g>
+  </g>
+  </g>
+  <g class="heat-lines" stroke="#e8b97c" stroke-width="2.8" stroke-linecap="round"><path d="M585 330q-11-12 0-25t0-24m20 48q-11-12 0-25t0-24"/></g>
+  <g class="wind-strokes" stroke="#a2b6ae" stroke-width="2.4" stroke-linecap="round"><path d="M73 341h67q18 0 14-12m417 60h86q22 0 18-14M98 374h33"/></g>
+  <g class="rain" stroke="#f9fdfc" stroke-width="3.1" stroke-linecap="round"><path class="rain-a" d="m172 167-12 25m101-12-12 25m72-42-12 25m238-3-12 25m119-25-12 25m-535 65-12 25m145-15-12 25m280 10-12 25m142-15-12 25m-467 83-12 25m384 30-12 25"/><path class="rain-b" d="m225 143-12 25m145 63-12 25m282-30-12 25m-441 77-12 25m151 35-12 25m308-38-12 25m-407 50-12 25m320 75-12 25"/></g>
+  <g class="snow" fill="#fbfdfb"><g class="snow-a"><circle cx="164" cy="205" r="4"/><circle cx="281" cy="174" r="5"/><circle cx="390" cy="235" r="4"/><circle cx="598" cy="181" r="5"/><circle cx="695" cy="265" r="4"/><circle cx="235" cy="352" r="4"/><circle cx="603" cy="397" r="5"/><circle cx="159" cy="434" r="4"/></g><g class="snow-b"><circle cx="214" cy="151" r="3"/><circle cx="347" cy="321" r="4"/><circle cx="538" cy="193" r="3"/><circle cx="664" cy="354" r="4"/><circle cx="316" cy="422" r="3"/><circle cx="556" cy="450" r="4"/></g></g>
+  <g class="fog fog-front"><path d="M25 507c-13-14 11-32 37-25 6-20 33-21 46-4 21-18 48-7 51 9 30-13 58 3 60 17 24-17 54-7 67 9l15 35c-107 13-209 1-276-8Z"/><path d="M592 515c-3-22 27-35 47-20 15-23 45-14 51 2 26-18 52-3 54 11 24-10 50 1 60 20l-4 26c-73 12-143 5-205-2Z"/></g>
+</svg><button id="greet-nubecita" class="character-button" type="button" aria-label="Saludar a Nubecita" title="Saluda a Nubecita"><svg class="greeting-heart" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M18 29C14 25 5 20 5 13 5 5 15 4 18 11 22 4 31 6 31 13 31 20 22 26 18 29Z"/><path class="heart-shine" d="M10 13q0-3 3-3"/></svg></button><span id="greeting-status" class="sr-only" role="status" aria-live="polite"></span><blockquote class="speech" aria-label="Nubecita dice"><p class="speaker sr-only"><span class="symbol" aria-hidden="true">chat_bubble_outline</span> Nubecita dice…</p><p id="friendly-phrase">¡Hola! Soy Nubecita. Dime tu ciudad y miramos el cielo juntas.</p></blockquote></div>
+        <figcaption id="scene-caption" class="sr-only"><span id="scene-text">Nubecita está de pie en un prado, esperando tu ciudad.</span></figcaption>
+      </figure>
+    </div>
+  </main>
+  <footer class="site-footer"><p class="footer-message"><strong>Afuera cambia el cielo. Aquí, te lo mostramos.</strong><span class="symbol" aria-label="con cariño" role="img">favorite</span></p><div class="footer-info"><p class="privacy-note">Sin pedir tu ubicación. Buscamos la ciudad que escribes.</p><p class="credits">Clima de <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Lugares de <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a></p></div></footer>
+</body>
+</html>

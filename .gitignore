@@ -1,0 +1,15 @@
+# Material académico y capturas
+/docs/
+
+# Dependencias y archivos generados durante el desarrollo
+node_modules/
+coverage/
+npm-debug.log*
+/aCieloAbierto.zip
+
+# Configuración privada y archivos del sistema
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
